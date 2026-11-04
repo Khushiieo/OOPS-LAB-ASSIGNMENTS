@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+class Student {
+    float CGPA;
+
+public:
+    Student(float c) {
+        CGPA = c;
+    }
+
+    bool operator==(Student s) {
+        return CGPA == s.CGPA;
+    }
+
+    bool operator>(Student s) {
+        return CGPA > s.CGPA;
+    }
+};
+
+int main() {
+    Student s1(9.4), s2(7.94);
+
+    if (s1 == s2) {
+        cout << "Both students have the same CGPA." << endl;
+    }
+    else {
+        cout << "Both students have different CGPA." << endl;
+    }
+    
+    if (s1 > s2) {
+        cout << "Student 1 has higher CGPA." << endl;
+    }
+    else if (s2 > s1) {
+        cout << "Student 2 has higher CGPA." << endl;
+    }
+    else {
+        cout << "Both students have equal CGPA." << endl;
+    }
+
+    return 0;
+}
